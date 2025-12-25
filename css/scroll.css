@@ -1,0 +1,71 @@
+/* Ticker container */
+.ticker {
+  background-color: #077255;
+  /* dark green */
+  color: #fff;
+  padding: 1rem 0;
+  overflow: hidden;
+  font-family: 'Lexend', sans-serif;
+  position: relative;
+  width: 100%;
+}
+
+/* Track that scrolls */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  /* ensures track grows with content */
+  white-space: nowrap;
+  will-change: transform;
+  animation: ticker-scroll 20s linear infinite;
+  /* default speed */
+}
+
+/* Each item group */
+.ticker-item {
+  display: flex;
+  gap: 4rem;
+  /* spacing between texts */
+  padding: 0 2rem;
+  font-size: 1.25rem;
+  /* larger text */
+  line-height: 2rem;
+}
+
+/* Text style */
+.ticker-text {
+  display: block;
+  font-weight: bold;
+  text-transform: uppercase;
+  /* optional */
+}
+
+/* Infinite scroll animation */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+
+  /* move full width */
+}
+
+/* Mobile view adjustments */
+@media (max-width: 768px) {
+  .ticker-track {
+    animation: ticker-scroll 40s linear infinite;
+    /* slower speed on mobile */
+  }
+
+  .ticker-item {
+    gap: 2rem;
+    /* tighter spacing */
+    font-size: 1rem;
+    /* smaller text */
+    line-height: 1.6rem;
+    padding: 0 1rem;
+  }
+}
